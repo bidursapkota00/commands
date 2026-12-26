@@ -23,6 +23,10 @@ ffmpeg -i input.jpg -vf "scale=WIDTH:-1" output.jpg
 ```bash
 # brew install webp
 cwebp -resize 700 0 design-youtube.jpg -o youtube-700.webp
+
+for file in *.{jpg,jpeg,png}(N); do
+  cwebp "$file" -o "${file%.*}.webp"
+done
 ```
 
 ### Stack two images vertically
